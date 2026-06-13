@@ -69,8 +69,26 @@
     }
 
     header{
-      text-align:center;
       padding-top:4px;
+    }
+
+    .headerRow{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:16px;
+      text-align:center;
+    }
+
+    .headerText{
+      min-width:0;
+    }
+
+    .headerPhone{
+      width:72px;
+      height:72px;
+      object-fit:contain;
+      flex-shrink:0;
     }
 
     h1{
@@ -196,6 +214,17 @@
       background:var(--green);
     }
 
+    @media (max-width:500px){
+      .headerRow{
+        gap:10px;
+      }
+
+      .headerPhone{
+        width:58px;
+        height:58px;
+      }
+    }
+
     @media (max-height:720px){
       .wrap{ gap:8px; }
       main{ gap:10px; }
@@ -211,6 +240,11 @@
       .phone{ display:none; }
       .large .avatar{ width:min(135px,36vw); }
       .avatar{ width:min(110px,29vw); }
+
+      .headerPhone{
+        width:48px;
+        height:48px;
+      }
     }
   </style>
 </head>
@@ -220,8 +254,16 @@
   <div class="wrap">
 
     <header>
-      <h1>Sigvalds telefon</h1>
-      <p class="hint">Tryk på et billede for at ringe</p>
+      <div class="headerRow">
+        <img src="telefon.jpg" alt="Telefon" class="headerPhone">
+
+        <div class="headerText">
+          <h1>Sigvalds telefon</h1>
+          <p class="hint">Tryk på et billede for at ringe</p>
+        </div>
+
+        <img src="telefon.jpg" alt="Telefon" class="headerPhone">
+      </div>
     </header>
 
     <main>
